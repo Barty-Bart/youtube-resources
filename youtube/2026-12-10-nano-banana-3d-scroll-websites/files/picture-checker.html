@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Get your pictures ready</title>
+<style>body{font:18px/1.5 system-ui;background:#111614;color:#f4eedf;max-width:900px;margin:8vh auto;padding:0 24px}h1{font-size:40px;line-height:1.1;margin:0 0 12px}label{display:block;border:2px dashed #f4eedf66;padding:60px 24px;text-align:center;margin:28px 0;cursor:pointer;font-size:22px}label.on{border-color:#ff5a26}input{position:absolute;opacity:0}li{display:flex;gap:16px;align-items:center;padding:8px 0;list-style:none}ul{padding:0}li img{width:130px;height:73px;object-fit:contain;background:#d81b7a}b.bad{color:#ff9a76}button{font:600 18px system-ui;padding:14px 24px;border:0;background:#ff5a26;color:#190600;cursor:pointer}</style>
+<h1>Get your pictures ready</h1><p>Drop in everything you downloaded from Gemini. You get small files for your website, and this page tells you if a picture isn't really see-through. Nothing leaves your computer.</p>
+<label id="drop"><input type="file" multiple accept="image/*" id="pick">Drop your pictures here, or click to choose them</label>
+<ul id="list"></ul><button id="save" hidden>Download all</button>
+<script>
+// A file ending in parts (4 columns x 2 rows of separate things) becomes eight square files, name-1 to name-8.
+// Files ending in turn-a and turn-b (8 views each, 4 columns x 2 rows) become one spin.webp with 16 views.
+const made = [], $ = i => document.getElementById(i);
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+const webp = c => new Promise(r => c.toBlob(r, 'image/webp', .84));
+const add = async (name, c, note, bad) => { const blob = await webp(c); if (blob.type !== 'image/webp') { note = 'Use Chrome for this page'; bad = 1; }
+  made.push([name, blob]); const li = document.createElement('li'), im = new Image(), t = document.createElement(bad ? 'b' : 'span'); if (bad) t.className = 'bad';
+  im.src = URL.createObjectURL(blob); t.textContent = `${name}, ${Math.round(blob.size / 1024)} KB. ${note}`; li.append(im, t); $('list').append(li); $('save').hidden = false; };
+async function run(files) {
+  files = [...files].filter(f => f.type.startsWith('image/')).sort((a, b) => a.name.localeCompare(b.name)); $('list').textContent = ''; made.length = 0; const sets = [];
+  for (const f of files) {
+    const b = await createImageBitmap(f), parts = /parts\./i.test(f.name), turn = parts || /turn-[ab]\./i.test(f.name), k = turn ? 1 : Math.min(1, 2400 / b.width), c = canvas(b.width * k, b.height * k), g = c.getContext('2d', { willReadFrequently: true });
+    g.imageSmoothingQuality = 'high'; g.drawImage(b, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data;
+    let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 8) clear++; clear = clear / (d.length / 4);
+    if (!turn) { const png = /png$/.test(f.type), bad = png && clear < .05; await add(f.name.replace(/\.\w+$/, '.webp'), c, bad ? 'Not see-through. Make this one again.' : png ? 'See-through.' : 'Solid.', bad); continue; }
+    const v = []; for (let n = 0; n < 8; n++) { const x0 = Math.round(n % 4 * c.width / 4), x1 = Math.round((n % 4 + 1) * c.width / 4), y0 = Math.round((n >> 2) * c.height / 2), y1 = Math.round(((n >> 2) + 1) * c.height / 2); let l = 1e9, t = 1e9, r = -1, m = -1;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (d[(y * c.width + x) * 4 + 3] > 60) { l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x); m = Math.max(m, y); }
+      v.push({ c, l, t, w: r - l + 1, h: m - t + 1 }); }
+    if (!parts) { sets.push(v); continue; }
+    for (const [i, o] of v.entries()) { const z = canvas(640, 640), q = 620 / Math.max(o.w, o.h), e = z.getContext('2d'); e.imageSmoothingQuality = 'high'; e.drawImage(c, o.l, o.t, o.w, o.h, (640 - o.w * q) / 2, (640 - o.h * q) / 2, o.w * q, o.h * q); await add(f.name.replace(/-?parts\.\w+$/i, '') + `-${i + 1}.webp`, z, 'Cut out on its own.'); }
+  }
+  if (sets.length) { const v = sets[0].flatMap((_, i) => sets.map(s => s[i])), H = v.map(o => o.h).sort((a, b) => a - b)[v.length >> 1], W = Math.max(...v.map(o => o.w * H / o.h)), k = 640 * .96 / W, ch = Math.round(H * k / .94), c = canvas(2560, ch * Math.ceil(v.length / 4)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    v.forEach((o, i) => { const w = o.w * H / o.h * k, h = H * k; g.drawImage(o.c, o.l, o.t, o.w, o.h, i % 4 * 640 + (640 - w) / 2, (i >> 2) * ch + (ch - h) / 2, w, h); }); await add('spin.webp', c, v.length + ' views.'); }
+}
+$('pick').onchange = e => run(e.target.files); const D = $('drop'); D.ondragover = e => { e.preventDefault(); D.className = 'on'; }; D.ondragleave = () => D.className = ''; D.ondrop = e => { e.preventDefault(); D.className = ''; run(e.dataTransfer.files); };
+$('save').onclick = async () => { for (const [n, b] of made) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; a.click(); await new Promise(r => setTimeout(r, 300)); } };
+</script></html>

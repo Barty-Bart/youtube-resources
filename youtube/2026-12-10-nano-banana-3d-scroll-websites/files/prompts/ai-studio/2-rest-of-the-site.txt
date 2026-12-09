@@ -1,0 +1,10 @@
+The opening is great, don't change it. Now build the rest of the website under it.
+
+1. Pick your cup. One big cup on the left, three buttons on the right: Wild Berry, Sun Chaser (mango and orange) and Green Day (apple, cucumber and spinach). When I pick one, the cup stays still, the smoothie changes and the background of the section changes colour with it. Show what is in the drink, two sizes with prices, and a button that adds it to an order. The order opens and counts.
+2. A short section about the fruit, with one wide picture.
+3. A few questions that open, and a footer that says it is a demo.
+Add a button at the end of the opening that goes to the cups, and an Order button at the top. Check it on a phone too.
+
+We only have the berry cup so far. Put a simple placeholder wherever a picture is missing. Do not draw or generate pictures yourself.
+
+When you are done, tell me which pictures you still need, three at most. For each one give me the file name, which of our pictures I should attach, and the full prompt in its own code block, ready to paste into Gemini. A new cup is an edit of 5-cup-berry: change only the smoothie and keep the cup, lid, straw, label, water drops, position, size and light exactly the same, on a fully transparent background (real alpha PNG). All pictures must look like one photo shoot.

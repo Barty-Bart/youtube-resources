@@ -1,0 +1,215 @@
+So, Google has just released Nano Banana 3 and it gives us a completely new way to make 3D scrolling
+websites. Let me show you a few examples. In this first example, we have a cabin in the Arctic. You
+can see we zoom into the cabin and we transition inside the room. then eventually we look up into
+the ceiling, we go through the roof, and now we're floating amongst the stars. the second website,
+we have a person wearing a soccer boot. The foot is removed. boot starts floating around, spinning
+around eventually separates into its individual parts. Showing us the laces, the upper of the shoe,
+the sole, and then the cleats. And then finally returning back to the ground where the foot enters
+and then kicks a goal. Now, as you can see, you can get really creative with building these kinds of
+websites. And for our last example, this is the actual website we're going to build today. have
+blueberries and as they start to drop. We have other berries and they drop into a smoothie.
+transition into blending the smoothie and the berries. And then the final transition the actual
+smoothie that we're going to be purchasing from this website. the original way that people make
+these 3D scrolling websites is to generate a video, chop the video up into hundreds of frames. to
+embed those frames into the scroll feature of a website. some cases, this meant that you would have
+hundreds upon hundreds of frames had to load up whenever a visitor came to your store. while the
+websites did look absolutely fantastic, user may have experienced extra time to load the website
+possibly lag as a scrolling through. the website that we're building today actually uses a handful
+of still images a parallax technique we have a separate image for the foreground, middle ground and
+background. And then we get the element of movement shifting those layers around. this process is
+now possible because Nano Banana 3 can actually pull a picture apart into multiple layers. So in
+this video, I'm gonna start by explaining how that layer feature works. then I'm going to show you
+the step -by -step process to build out one of these sites for yourself Nano Banana 3 and Google AI
+Studio. let me start by explaining this new layers feature. This is Google's launch page for Nano
+Banana 3. If you scroll down a little bit, you'll actually find a part called split any image in two
+layers. You give Nano Banana 3 a flat picture and it separates the background, the objects and a
+text. It even fills in whatever was hidden behind each piece. If you've ever edited a video, you
+already know how this feels. Your music is on one track, your titles are on another, then you can
+move the title around without touching the music. And now you can actually treat a picture in the
+exact same way. So, let's actually try this out. Right now, I'm inside the Gemini app at
+Gemini.google.com, and we've asked for a product photo for a made -up smoothie bar called Bramble.
+There's a cup in the middle with fruit floating around it. Now, if we move our mouse over the
+picture, we can click on edit then click select on the left hand side. you can see the list. Gemini
+has found the logo, the smoothie and the straw. And each strawberry has its own line. let's click on
+a smoothie here we can change the words from pink berry smoothie to orange mango smoothie. now it's
+mango. can see the straw is the same. The label is the same and the berries are still floating
+exactly where they were. Now, if we click on a strawberry at the bottom, right? And then press the
+bin. will delete the strawberry and the model has filled in the wall the table behind it as well.
+And that's normally the part that's really hard to get from an image model. Normally you can ask for
+a small change and then you get a slightly different. picture back. So in this case, maybe the cup
+would have moved, shading on a cup would have changed, or would have been slightly in a different
+place. if you've seen some of my OpenAI Images videos, this is exactly what happens that image
+model. But in this case with Nano Banana 3. The picture holds the exact same position, the same
+coloring, literally everything is the same. there's one more thing that we need. So we can also ask
+for an object on a transparent background. So that the file is actually transparent or empty all
+around it, Which means that we can now take this object and place it on top of another picture kind
+of just change our scenery around. now you might be thinking, okay, that's pretty cool, but does it
+actually give us a website that looks 3D? think about looking outside of a train window, fence next
+to the track flies past, and then the hills are far away and then they hardly move. and your eyes
+use that different positioning to try and work out what's close. We do the exact same thing with
+pictures. you scroll the strawberry in the front moves quickly and then the branch behind it moves
+slowly. both flat, but your eyes believe there's space between them. that's the whole idea. You make
+one main picture, you change or remove pieces of it, then you end up with a set of still pictures
+that actually tell a story, how do you actually decide which stills you need? so let's say you own a
+smoothie bar and you want to build a website that people will just remember. Well, start with one
+question. What does your product do in real life moves? with a smoothie, that's easy. falls, it gets
+blended and it's poured into a cup. we have three distinct scenes. berries on the branch, the
+berries in the blender, and then the finished drink. The harder part is actually getting from one
+scene to the next. Like how does a berry on a branch become a berry in the air? If all you have is
+still pictures, sometimes it's not so easy to tell what the movement should be. So for those times,
+I've actually created a prompt and it's called Scene Planner. The idea is that you just copy that
+prompt and you paste it into a new chat with Gemini. And at the very bottom under my product, just
+write down what you sell. If you already have a story in mind, you can just write that down as well.
+Then you send it across to Gemini and this is what you get back. First, there's a story in one
+sentence. Then there's a table with the three scenes, what people see, what has to move, and then
+how each scene turns into the next one. Let's look at that first scene. It says with and without.
+that means that we need the same branch twice. Once with the berries and then once without them, the
+page then swaps the two at the moment that the fruit starts to fall. So it looks like the branch is
+letting go. The next change is called Same Color. The camera goes into the pink smoothie until the
+whole screen is pink. While it's pink, the page swaps the picture, when the camera pulls back,
+you're looking at the cup. Film editors have been hiding cuts like that for a very long time. under
+the table, you get a numbered list of pictures and every picture has its own prompt. So you don't
+actually have to think about the wording at all. You just copy them one after the other. so now
+let's make scene one together. copy the first prompt and then paste it into the same chat and send
+it. there's our branch with the blueberries on it and nothing else behind it. Now we paste the
+second prompt. It says to remove the blueberries and to keep the position. The size, the angle the
+light exactly the same. that sentence is super important. And it's exactly why these two pictures
+line up when the page swaps them over. We also need fruit that can fall. can make every berry on its
+own, it's actually a lot quicker just to ask for one sheet eight different pieces on it And then
+plenty of empty space between them. And then we can just take that and cut it up afterwards. Now
+onto scene two, which is the blending. Gemini's plan uses one big swirl of smoothie for this. And I
+think that's enough. this scene, I asked for two pictures instead because I wanted a little bit more
+movement. One is for a splash that the fruit falls into, then the other is the blender, which is
+seen from right above. And now let's move on to scene three, which is the cup. has the same pink
+smoothie inside it and then a green label with our name on it. as you can see, every prompt ends in
+nearly the exact same way. There's no ground. No shadow and no other objects. And that's pretty
+important because there was a shadow in a picture, would just travel through the air with the berry
+and that just doesn't look right. and now there's one final thing for us to do, is to download each
+of these pictures by using this little arrow in the corner. And then giving them all a very simple
+name like branch or cup. Now this stage, all the images should be ready to go, there is one final
+quality control check that I want to do. that is to make sure that the images are in fact
+transparent. There's two things that can go wrong here. the first thing that can go wrong is that
+when you generate an image. It looks transparent because it's on like a white background and your
+computer screen is on a white background as well. So in that case, the image wouldn't be good for
+us. and the second issue is that of creating a transparent background, get this like grade checkered
+background, which is not transparent. This doesn't happen too often, but I want us to check just in
+case. So I've also included another prompt where it takes all your pictures then it puts them on top
+of a really bright pink background. So if it's not truly transparent, you're not going to see the
+pink going through all the shapes and images. If you spot anything that's wrong, just take that
+picture, put it back into Gemini then ask for a real transparent background. this page also cuts up
+our fruit sheet it makes the file small enough for a website. So now at this stage, we've got a
+folder of pictures. So do we turn this into something that can scroll? go! For that, we'll just go
+over to Google AI Studio, which is at AISudio.Google.com. And on the left, under Build, let's click
+on New App. Let's press the plus button, choose Upload Files, and then select. All the pictures in
+that folder, We will add them all in at once. And then I also want to drop in one additional prompt.
+Once again, I'm gonna have all the resources in the first comment below. to explain the prompts
+here, the scene planner that we used earlier in the video Gemini which pictures to make. And the
+scroll layers prompt it how to make them move. It explains how to stack the layers, how fast each
+one should go, how to keep the words readable on a phone. Without it, Gemini would have to work that
+out from zero every time. Now, as for the prompt, the scene planner actually writes a specific one
+for you at the end of its answer. So you can just start by using that. And the prompt is just a
+numbered list with one line for everything that people will see. Let me read you a line from our
+one. The smoothie splash rises from the bottom and at least six. It's fruits fall into the middle of
+it and then disappear behind its front edge. as you can see, there's no code in here whatsoever. All
+you need to do is just describe what you want to see by using the names of your files. we're only
+going to ask for the opening at this point because it's going to be a lot easier to get one thing
+right versus trying to build the entire website. we press the arrow and so here's our first version,
+let's give it a scroll. can see the berries let go, fall right past your face, then they drop into
+the splash, screen goes pink, and then we're looking down into the blender. that whirlpool
+interestingly is just one flat picture. And then the page just turns it around. the fruit actually
+goes around with it, and then it gets smaller, so it feels like it's being pulled in, then we dive
+through the middle, and then there's our cup. Now I think that actually looks pretty good it's only
+a handful of pictures. And then from here, if you do want to change anything, you can just comment
+right back into the same chat then you can get your edits made. now that we've done the intro,
+technically the website is still incomplete. You cannot choose a drink, you can't order anything, so
+let's keep going with the rest of the build. To keep building the website, we just stay in the exact
+same chat and then the first line of the next prompt also worth copying. So the opening is great, we
+don't need to change it. That way, Gemini leaves it alone and just works underneath it. And then we
+could just describe the rest. For example, we want a section where people can pick one of the three
+drinks and and then the background changes color with the drink. want to have two sizes with prices.
+We want an order button that counts. we want a little section about the fruit and then a few FAQs at
+the very bottom. and since we only have one cup that we generated, need to add this, but we also
+want to put a placeholder. Wherever a picture is missing and then at the very end, when you're done,
+Tell me which pictures we still need and then write the prompts out for me as well. we just send
+this across to Gemini and in our case it was. Let's scroll past the opening this time and just have
+a look at the rest of the website. Yeah, it looks not bad. And then here we have the placeholders of
+where the images should be. and then coming back into the chat on the left over here. we can see
+that it says it needs three pictures, a mango cup, a green cup, and then one white photo of all the
+fruit. for each one, it gives us the file name, the pictures that we should attach, and then the
+full prompt as well. So this is Gemini literally giving us a shopping list of all the things that we
+need to create. All we need to do is just go and create what's on it. So, let's take that first
+prompt and copy it, Then let's go back to the Gemini app and open up a new chat. paste in our
+prompt, then press the plus button, put in our original berry cup that we generated before then send
+it in. the prompt is only asking for one change, so only the smoothie should become mango and
+orange, and that everything else has to say the exact same, here we are, so it's the same cup with
+the same label, and the same straw, but now it's just mango. For the second one, we just open up
+another chat, we attach the berry cup again, and then paste in this new prompt for the green drink.
+This green drink is made with apple, cucumber, and spinach. And a third one is a little bit
+different because it's not an edit. It's a wide photo for that section in a website, shows all the
+fruit. So here we just attach a couple of our own fruit images that Jim and I can see the style that
+we're working with. And then you can see what comes back, looks like it was taken on the exact same
+day by the same photographer. so that consistency is really awesome. Now think about what this means
+for a real business. Say you sell candles in six colors or a backpack in three fabrics. You take one
+good picture, you upload it to Gemini, and then you can change one thing at a time. so now your
+entire range ends up in the exact same style. So now we've got everything on our shopping list from
+Gemini. Let's take it back and put it into the website. Before we upload anything, we want to run
+the new pictures through the same little pages before that they're all checked and everything is
+good. we can go back into AI studio to the exact same chat as before. Let's press the plus button,
+add those three pictures in then just let it know that these are the pictures that I asked for. and
+it's already going to know where to put them. just a few moments later, it looks like everything is
+ready to go. So let's click on the sun chaser. And we can see the cup fills up with orange while the
+whole section turns a warm orange, clicking on green day it turns green. And as you can see here,
+the cup doesn't jump around, doesn't shift as we transition between the different flavors the
+pictures all line up. So it feels like that one cup keeps filling up with something different each
+time. And if we just click on the order button, we can see that it works as well. you can add a
+drink and then you can see that it counts up top. Now, this is only a demo, So it's not plugged into
+any real checkout or payment system. And at this stage, the entire website is built, but there's one
+final thing for us to check. And that is that we've technically built the website for a desktop So
+for someone that's viewing it on a computer, but we now wanna check how the website is on a small
+screen. So at the very top here, let's click on preview. We'll click on mobile, then we can see the
+exact same website at the mobile phone size. Make sure that you do this every single time you build
+a website because lot of people would just visit your website from the phone not actually on a
+computer. in our case, the website stacks up pretty decently. you did have to make any changes, you
+can just go back into the exact same conversation And just make sure that Gemini knows that you want
+to edit the mobile view. then when I write the code in the background, it can actually keep a
+section explains how it should look on a big screen, then another section, how I should look on a
+smaller screen. And that's pretty much everything. That's the entire pattern. make a picture inside
+Gemini, and then we build them inside the Google AI Studio. And then when the website needs
+something new, we can just go around that process and do it again. But what if you don't actually
+sell smoothies? And the chances are you probably don't. Let's go back to the scene planner. And this
+time. We'll only tell it that we have a running shoe brand. So you can technically just insert
+whatever product you're doing the exact same prompt. And, we're just going to say that we don't have
+a story yet. here we can see Gemini came up with a story by itself. In one scene, the shoe lifts off
+a running track. In scene two, comes apart in the air that you can see the top, the plate, the foam,
+and then the sole at the very bottom. And then in scene three, it's back into one piece next to a
+buy button. that's actually pretty close to our original football shoe example at the start of this
+video. Gemini, all I did was ask for a leg wearing the boot. Then I asked for the same leg without
+the boot on. So we had like just a sock then the same boot without the leg. And then technically we
+had those three different frames that we could use. So then here, for example, when we line them all
+up, when we scroll, we can see the boot slides off from the foot. And to open it up, we ask for the
+same boot with only the laces, only the knitted top, then only the sole, and then only the insole.
+and then if you stack all these on top of each other, it looks like the finished boot. And when you
+move them apart, you can kind of see how that boot is made. so while Gemini can help you a lot here,
+the trick is to try and find the movement that is already there. For example, a coffee pours, a
+watch opens, and a candle gets lit. Then for our examples here, we just follow it from the very
+start to the moment that someone would want to buy it. now finally, when you're happy with your
+website, there's actually two ways to get it out of AI Studio and to publish it online. The quickest
+way is to actually just press the publish button the top right. Which gives you a public link. this
+runs on Google Cloud and Google says that charges may apply on how the website is used. I guess you
+might need a paid account here to actually publish it through Google, but this is the easiest way
+get your website online. And then the other way is to actually just open the code view, press the
+export button, and then download everything as a zip file. then you or your developer can just take
+this code and then host it wherever you might be already hosting other apps and websites. and now to
+just close off an open thought that I raised at the start of this video. Which is building this 3D
+scrolling website using either still images, which is what we did here. Or to generate a video, chop
+it into frames and then use that in the scroll. Well, I actually measured this exact same process
+using one of the websites that I generated. When I converted the video and chopped it up into
+frames, all those frames added up to 21 megabytes. then in the version where we just generated a
+handful of still images, was two and a half megabytes. So we were about 10 times smaller on size.
+with that, we wrap up the entire process of how to go from a few still pictures a 3D scrolling
+website. By using Nano Banana 3 and Google AI Studio. start by finding the movement in our product,
+creating three distinct scenes. We let our scene planner prompt write out the picture prompts. We
+generate all the images and then we give it back to AI studio to build the entire website. And once
+again, I'm going to have all the prompts and all the resources from this video available in the
+first comment below. It's just going to take you across to my GitHub repo, you can copy everything
+directly from there. Alright guys, thanks very much for watching, and I'll see you in the next one.

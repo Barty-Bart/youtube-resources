@@ -1,0 +1,13 @@
+Build the opening of a website for Bramble, a made-up smoothie bar. Follow scroll-layers.md exactly and use the pictures I attached. For now, build only the scroll story and a simple footer. We add the menu later.
+
+It is one long, calm scroll (about 1400vh) on a deep aubergine background with a soft violet glow:
+1. The berry branch hangs in from the top right (1-branch-berries). On the left, big: Good things grow wild.
+2. The berries drop one by one: swap to 1-branch, which slides up and away, while the fruit (fruit-1 to fruit-8) falls through the screen at different sizes and speeds, turning as it falls. Two pieces pass very close to the camera, big and blurred.
+3. The smoothie splash (3-splash) rises from the bottom. At least six fruits fall into the middle of it and disappear behind its front edge. Then the camera moves into the splash until the whole screen is pink.
+4. Out of the pink we look straight down at the whirlpool (4-whirlpool), already wider than the screen. The camera pulls back until you see its edge. It turns clockwise the whole time. The fruit circles on it, gets smaller and is pulled into the middle. Words near the top, big, in cream with a soft dark berry shade behind them: Blended to order.
+5. The camera dives into the middle of the whirlpool until the whole screen is smoothie. Hide the cut here: next you see the smoothie inside the cup (5-cup-berry) at enormous size, and the camera pulls back, turning a little, until the whole cup with its straw is visible.
+6. The fruit comes out from behind the cup and floats around it in a wide ring, with space between the pieces. Nothing covers the cup or its label. The words are on the left, clear of the fruit: Whole fruit. Nothing else.
+
+On a phone, the cup stands in the middle below the words, the ring of fruit stays inside the screen, and nothing scrolls sideways. The header is only the name, with no bar behind it.
+
+Colours: aubergine #281039, lime #d5f66b, cream #f7f3eb and the pink of the smoothie.

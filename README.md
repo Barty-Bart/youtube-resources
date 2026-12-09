@@ -1,9 +1,11 @@
-# YouTube resources
+# Bart's AI videos: open resources
 
-Downloadable project files accompanying Bart's YouTube tutorials.
+Everything behind my videos on my main YouTube channel: the prompts and files I use on screen, ready to copy into your own setup.
 
-## Apple Watch Animation
+- **[YouTube](youtube/)**: one folder per video, newest first.
+- **[Blender](blender/)**: [Apple Watch Animation](blender/apple-watch-animation/): editable watch model, camera motion and lighting.
+- **[Shared](shared/)**: other files I share.
 
-- [Apple Watch Animation](blender/apple-watch-animation/): editable watch model, camera motion and lighting.
+Found a mistake? Open an issue.
 
-This repository is being prepared privately. No public reuse licence has been selected yet.
+No public reuse licence has been selected yet.

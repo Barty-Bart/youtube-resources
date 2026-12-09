@@ -1,0 +1,1 @@
+Edit that image: remove all six blueberries from the branch, leaving only the bare green stems and leaves. Keep everything else exactly the same: same position, size, angle and light, same 16:9 canvas, fully transparent background (real alpha PNG).

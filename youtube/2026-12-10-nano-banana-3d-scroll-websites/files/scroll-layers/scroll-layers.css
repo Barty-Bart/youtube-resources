@@ -1,0 +1,16 @@
+/* Engine styles. The look of the site goes in the page's own <style>. */
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--bg, #05080f) }
+body { color: var(--ink, #fff); overflow-x: hidden }
+.track { height: var(--scroll, 800vh) }
+.stage { position: fixed; inset: 0; overflow: hidden; background: var(--bg, #05080f); opacity: 0; transition: opacity .6s }
+.ready .stage { opacity: 1 }
+/* One 16:9 box that always covers the window, a little oversized so moving layers never show an edge. */
+.frame { --w: max(106vw, 188.5vh); position: absolute; width: var(--w); height: calc(var(--w) * .5625); left: 50%; top: 50%;
+  margin-left: calc(var(--w) / -2); margin-top: calc(var(--w) * -.28125) }
+@supports (height: 1dvh) { .frame { --w: max(106vw, 188.5dvh) } }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; visibility: hidden; pointer-events: none; user-select: none }
+.copy { position: absolute; visibility: hidden }
+.spin { position: absolute; background-size: 400% auto; background-position: calc(var(--fx, 0) * 100%) calc(var(--fy, 0) * 100%) }
+/* The rest of the site: solid sections after .track, scrolling up over the last scene. */
+.page { position: relative; z-index: 2; background: var(--bg, #05080f) }

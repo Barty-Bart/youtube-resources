@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bramble — Wild Berry Smoothies</title>
+    <meta name="description" content="Good things grow wild. Whole fruit smoothies blended to order at Bramble." />
+    <meta property="og:title" content="bramble — Wild Berry Smoothies" />
+    <meta property="og:description" content="Good things grow wild. Whole fruit smoothies blended to order at Bramble." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="scroll-layers.css" />
+    <style>
+      :root {
+        --bg: #281039;
+        --ink: #f7f3eb;
+        --lime: #d5f66b;
+        --pink: #c95869;
+        --scroll: 1400vh;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'DM Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      /* Soft violet glow on deep aubergine */
+      .stage {
+        z-index: 1;
+        background:
+          radial-gradient(ellipse 68% 62% at 54% 46%, rgba(124, 58, 168, 0.34) 0%, rgba(74, 28, 108, 0.18) 46%, transparent 76%),
+          radial-gradient(circle at 22% 78%, rgba(168, 62, 114, 0.14) 0%, transparent 52%),
+          var(--bg);
+      }
+
+      /* Header: only the name and Order button, with no bar behind them */
+      .site-header {
+        position: fixed;
+        top: 24px;
+        left: clamp(20px, 4.5vw, 56px);
+        right: clamp(20px, 4.5vw, 56px);
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        pointer-events: none;
+      }
+
+      .wordmark,
+      .order-btn {
+        pointer-events: auto;
+      }
+
+      .wordmark {
+        background: none;
+        border: 0;
+        padding: 4px 0;
+        color: var(--ink);
+        font-family: 'DM Sans', system-ui, sans-serif;
+        font-size: clamp(1.35rem, 2vw, 1.75rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        cursor: pointer;
+        text-shadow: 0 2px 14px rgba(40, 16, 57, 0.55);
+        transition: color 0.2s ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .wordmark:hover {
+        color: var(--lime);
+      }
+      .wordmark:focus-visible,
+      .order-btn:focus-visible,
+      .story-cta:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 4px;
+      }
+
+      .order-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(40, 16, 57, 0.8);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(247, 243, 235, 0.28);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1;
+        padding: 11px 18px;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .order-btn:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+      .order-btn.has-items {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: #281039;
+      }
+      .order-btn.has-items:hover {
+        background: #e2fc8a;
+        color: #281039;
+      }
+      .order-count {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Quiet scroll hint at p=0 */
+      .scroll-cue {
+        position: fixed;
+        top: auto;
+        right: auto;
+        left: clamp(22px, 4.5vw, 56px);
+        bottom: 28px;
+        z-index: 10;
+        font-size: 0.875rem;
+        letter-spacing: 0.04em;
+        color: rgba(247, 243, 235, 0.72);
+        pointer-events: none;
+      }
+
+      /* Editorial story copy over the scenes */
+      .copy {
+        pointer-events: none;
+        z-index: 12;
+      }
+
+      .copy-branch,
+      .copy-whirlpool,
+      .copy-final {
+        inset: 0;
+      }
+
+      .copy-inner {
+        position: absolute;
+        max-width: min(36vw, 520px);
+      }
+
+      .copy h2 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2.6rem, 5.2vw, 4.9rem);
+        line-height: 1.03;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      /* Scene 1: Left side */
+      .copy-branch .copy-inner {
+        left: clamp(22px, 5vw, 72px);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      /* Scene 4: Near the top, cream with soft dark berry shade behind */
+      .copy-whirlpool::before {
+        content: "";
+        position: absolute;
+        inset: -14vh -8vw 35vh -8vw;
+        background: radial-gradient(
+          ellipse 66% 62% at 50% 24%,
+          rgba(38, 10, 32, 0.74) 0%,
+          rgba(38, 10, 32, 0.36) 54%,
+          transparent 86%
+        );
+        pointer-events: none;
+      }
+      .copy-whirlpool .copy-inner {
+        left: 50%;
+        top: clamp(56px, 8.5vh, 96px);
+        transform: translateX(-50%);
+        max-width: 780px;
+        width: 90vw;
+        text-align: center;
+      }
+      .copy-whirlpool h2 {
+        text-shadow: 0 4px 28px rgba(34, 8, 28, 0.55);
+      }
+
+      /* Scene 6: Left side, clear of the fruit ring */
+      .copy-final .copy-inner {
+        left: clamp(22px, 5vw, 72px);
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: min(32vw, 460px);
+      }
+
+      .story-cta {
+        display: inline-block;
+        margin-top: 24px;
+        background: var(--lime);
+        color: #281039;
+        border: 0;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1;
+        padding: 15px 26px;
+        border-radius: 4px;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      .story-cta:hover {
+        background: #e2fc8a;
+        transform: translateY(-1px);
+      }
+
+      /* Front rim occlusion mask for Scene 3 splash */
+      .splash-front-img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        clip-path: polygon(
+          0% 66%,
+          34% 66%,
+          36% 52%,
+          44% 58%,
+          53% 62%,
+          64% 56%,
+          72% 49%,
+          78% 66%,
+          100% 66%,
+          100% 100%,
+          0% 100%
+        );
+      }
+
+      /* Fruit inner cut-out helpers */
+      .fruit-img {
+        position: absolute;
+        display: block;
+        height: auto;
+      }
+
+      /* Mobile / portrait phone adjustments */
+      @media (max-aspect-ratio: 4/5) {
+        .site-header {
+          top: 18px;
+          left: 20px;
+          right: 20px;
+        }
+
+        .wordmark {
+          font-size: 1.45rem;
+        }
+
+        .order-btn {
+          padding: 10px 14px;
+          font-size: 0.875rem;
+        }
+
+        .scroll-cue {
+          left: 20px;
+          bottom: 22px;
+        }
+
+        /* Scene 1 branch & its dropping berries pinned to top-right corner */
+        .branch-layer {
+          width: 48%;
+          height: 48%;
+          left: auto;
+          bottom: auto;
+          right: calc(50% - 53vw);
+          top: calc(50% - 53vh);
+        }
+        @supports (height: 1dvh) {
+          .branch-layer {
+            top: calc(50% - 53dvh);
+          }
+        }
+
+        /* Scene 2 falling fruit narrowed into the phone's visible slice */
+        .fall-fruit {
+          width: 34%;
+          height: 100%;
+          left: 33%;
+          top: 0;
+        }
+        .fall-fruit .fruit-img {
+          scale: 1.45;
+        }
+
+        /* Scene 3 splash & fruits inside it scaled cleanly */
+        .splash-layer,
+        .splash-fruit {
+          width: 66%;
+          height: 66%;
+          left: 17%;
+          top: 34%;
+        }
+        .splash-fruit .fruit-img {
+          scale: 1.25;
+        }
+
+        /* Scene 4 whirlpool & orbiting fruit fit inside phone screen */
+        .whirlpool-layer {
+          width: 44%;
+          height: 44%;
+          left: 28%;
+          top: 34%;
+        }
+        .whirlpool-layer .fruit-img {
+          scale: 1.35;
+        }
+
+        /* Scene 5 & 6: cup centered below words, ring stays inside screen */
+        .cup-layer {
+          width: 46%;
+          height: 46%;
+          left: 27%;
+          top: 41%;
+          margin-left: -5.06%;
+        }
+
+        .ring-fruit {
+          width: 38%;
+          height: 48%;
+          left: 31%;
+          top: 40%;
+          margin-left: -4.18%;
+        }
+        .ring-fruit .fruit-img {
+          scale: 1.38;
+        }
+
+        /* Words above objects on phone */
+        .copy h2 {
+          font-size: clamp(2.1rem, 9vw, 2.9rem);
+        }
+
+        .copy-branch .copy-inner {
+          left: 20px;
+          right: 20px;
+          top: auto;
+          bottom: 13vh;
+          transform: none;
+          max-width: 88vw;
+        }
+
+        .copy-whirlpool .copy-inner {
+          top: 12vh;
+          width: 88vw;
+        }
+
+        .copy-final .copy-inner {
+          left: 20px;
+          right: 20px;
+          top: max(76px, 10vh);
+          transform: none;
+          max-width: none;
+          text-align: center;
+        }
+
+        .story-cta {
+          margin-top: 16px;
+          padding: 13px 22px;
+        }
+      }
+
+      /* Rest of the website after the scroll story */
+      .page {
+        background: var(--bg);
+        border-top: 1px solid rgba(247, 243, 235, 0.14);
+      }
+
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 clamp(20px, 5vw, 56px);
+      }
+
+      .section-heading {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      /* 1. Pick your cup */
+      .cups-section {
+        padding: clamp(64px, 10vh, 112px) 0;
+        background-color: #4f1735;
+        background-image: radial-gradient(ellipse 65% 65% at 28% 50%, rgba(212, 92, 128, 0.24) 0%, transparent 72%);
+        transition: background-color 0.45s ease;
+      }
+      .cups-section[data-drink="mango"] {
+        background-color: #542a08;
+        background-image: radial-gradient(ellipse 65% 65% at 28% 50%, rgba(236, 155, 42, 0.24) 0%, transparent 72%);
+      }
+      .cups-section[data-drink="green"] {
+        background-color: #19361d;
+        background-image: radial-gradient(ellipse 65% 65% at 28% 50%, rgba(126, 196, 78, 0.22) 0%, transparent 72%);
+      }
+
+      .cups-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        align-items: center;
+        gap: clamp(32px, 5vw, 72px);
+      }
+
+      .cup-stage {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 3 / 4;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+
+      .cup-shot {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 100%;
+        width: auto;
+        max-width: none;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+        pointer-events: none;
+        user-select: none;
+      }
+      .cup-shot.is-active {
+        opacity: 1;
+      }
+
+      .cup-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .drink-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .drink-tab {
+        background: rgba(247, 243, 235, 0.08);
+        border: 1px solid rgba(247, 243, 235, 0.24);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1;
+        padding: 13px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .drink-tab:hover {
+        border-color: var(--ink);
+      }
+      .drink-tab[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #281039;
+      }
+      .drink-tab:focus-visible,
+      .size-btn:focus-visible,
+      .add-btn:focus-visible,
+      .qty-btn:focus-visible,
+      .dialog-close:focus-visible,
+      .place-btn:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+
+      .drink-summary {
+        font-size: 1.08rem;
+        line-height: 1.6;
+        color: rgba(247, 243, 235, 0.92);
+        max-width: 44ch;
+      }
+
+      .drink-ingredients {
+        font-size: 0.95rem;
+        color: rgba(247, 243, 235, 0.76);
+        padding-top: 14px;
+        border-top: 1px solid rgba(247, 243, 235, 0.16);
+      }
+
+      .size-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .size-btn {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(15, 7, 22, 0.22);
+        border: 1px solid rgba(247, 243, 235, 0.24);
+        color: var(--ink);
+        font-family: inherit;
+        padding: 15px 18px;
+        border-radius: 4px;
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+      .size-btn:hover {
+        border-color: rgba(247, 243, 235, 0.55);
+      }
+      .size-btn[aria-pressed="true"] {
+        background: rgba(15, 7, 22, 0.48);
+        border-color: var(--lime);
+      }
+
+      .size-name {
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .size-vol {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 400;
+        color: rgba(247, 243, 235, 0.68);
+        margin-top: 2px;
+      }
+      .size-price {
+        font-size: 1.05rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--lime);
+      }
+
+      .add-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .add-btn {
+        background: var(--lime);
+        color: #281039;
+        border: 0;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1;
+        padding: 17px 30px;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      .add-btn:hover {
+        background: #e2fc8a;
+        transform: translateY(-1px);
+      }
+
+      .add-feedback {
+        font-size: 0.9rem;
+        color: rgba(247, 243, 235, 0.82);
+        min-height: 1.4em;
+      }
+
+      /* 2. Short section about the fruit, with one wide picture */
+      .fruit-section {
+        padding: clamp(68px, 10vh, 116px) 0;
+        background: var(--bg);
+        border-top: 1px solid rgba(247, 243, 235, 0.12);
+      }
+
+      .fruit-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: end;
+        gap: 24px 48px;
+        margin-bottom: clamp(28px, 5vh, 48px);
+      }
+
+      .fruit-copy {
+        font-size: 1.08rem;
+        line-height: 1.65;
+        color: rgba(247, 243, 235, 0.86);
+        max-width: 46ch;
+      }
+
+      .fruit-wide-img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+      }
+
+      /* 3. Questions that open */
+      .faq-section {
+        padding: clamp(64px, 9vh, 108px) 0;
+        background: #230d33;
+        border-top: 1px solid rgba(247, 243, 235, 0.12);
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        align-items: start;
+        gap: clamp(28px, 5vw, 72px);
+      }
+
+      .faq-intro {
+        color: rgba(247, 243, 235, 0.76);
+        margin-top: 14px;
+        max-width: 30ch;
+      }
+
+      .faq-list {
+        border-top: 1px solid rgba(247, 243, 235, 0.18);
+      }
+
+      .faq-item {
+        border-bottom: 1px solid rgba(247, 243, 235, 0.18);
+      }
+
+      .faq-item summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 0;
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-item summary::after {
+        content: "+";
+        font-size: 1.35rem;
+        font-weight: 400;
+        color: var(--lime);
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .faq-item[open] summary::after {
+        content: "−";
+      }
+      .faq-item summary:hover {
+        color: var(--lime);
+      }
+      .faq-item summary:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 4px;
+      }
+
+      .faq-answer {
+        padding: 0 28px 22px 0;
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: rgba(247, 243, 235, 0.8);
+        max-width: 56ch;
+      }
+
+      /* Footer */
+      .site-footer-wrap {
+        background: var(--bg);
+        border-top: 1px solid rgba(247, 243, 235, 0.14);
+      }
+
+      .site-footer {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: clamp(44px, 7vh, 76px) clamp(20px, 5vw, 56px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px 48px;
+      }
+
+      .footer-brand {
+        font-family: 'DM Sans', system-ui, sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .footer-tagline {
+        color: rgba(247, 243, 235, 0.84);
+        font-size: 1rem;
+        max-width: 38ch;
+      }
+
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 16px;
+      }
+      .footer-nav a {
+        color: rgba(247, 243, 235, 0.78);
+        text-decoration: none;
+        font-size: 0.92rem;
+      }
+      .footer-nav a:hover {
+        color: var(--lime);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 14px;
+        text-align: right;
+      }
+
+      .footer-top {
+        background: none;
+        border: 1px solid rgba(213, 246, 107, 0.45);
+        color: var(--lime);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .footer-top:hover {
+        background: var(--lime);
+        color: var(--bg);
+        border-color: var(--lime);
+      }
+      .footer-top:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+
+      .footer-note {
+        font-size: 0.85rem;
+        color: rgba(247, 243, 235, 0.62);
+      }
+
+      /* Order dialog */
+      .order-dialog {
+        margin: auto;
+        width: min(460px, calc(100vw - 24px));
+        max-height: calc(100dvh - 32px);
+        background: #230d33;
+        color: var(--ink);
+        border: 1px solid rgba(247, 243, 235, 0.2);
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: 0 24px 64px rgba(10, 4, 16, 0.72);
+      }
+      .order-dialog::backdrop {
+        background: rgba(14, 5, 22, 0.72);
+        backdrop-filter: blur(4px);
+      }
+
+      .dialog-inner {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .dialog-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(247, 243, 235, 0.14);
+      }
+
+      .dialog-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+      }
+
+      .dialog-close {
+        background: none;
+        border: 1px solid rgba(247, 243, 235, 0.24);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .dialog-close:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+
+      .order-items {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-height: 44dvh;
+        overflow-y: auto;
+      }
+
+      .order-empty {
+        color: rgba(247, 243, 235, 0.72);
+        font-size: 0.96rem;
+        padding: 12px 0;
+      }
+
+      .order-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+      }
+
+      .order-line-name {
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+      .order-line-sub {
+        font-size: 0.84rem;
+        color: rgba(247, 243, 235, 0.68);
+        margin-top: 2px;
+      }
+
+      .order-line-ctrl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .qty-btn {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(247, 243, 235, 0.08);
+        border: 1px solid rgba(247, 243, 235, 0.24);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .qty-btn:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+
+      .qty-num {
+        min-width: 18px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+
+      .order-line-total {
+        min-width: 54px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--lime);
+      }
+
+      .order-foot {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 4px;
+      }
+
+      .order-total-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 1.05rem;
+      }
+      .order-total-val {
+        font-size: 1.35rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--lime);
+      }
+
+      .place-btn {
+        width: 100%;
+        background: var(--lime);
+        color: #281039;
+        border: 0;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 15px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .place-btn:hover {
+        background: #e2fc8a;
+      }
+      .place-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .order-status {
+        font-size: 0.92rem;
+        color: var(--lime);
+        line-height: 1.5;
+      }
+
+      @media (max-width: 860px) {
+        .cups-grid,
+        .fruit-header,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cup-stage {
+          max-width: 310px;
+        }
+
+        .footer-meta {
+          align-items: flex-start;
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .size-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body data-rests="0,0.34,0.60,0.85,1">
+    <header class="site-header">
+      <button type="button" class="wordmark" data-go="0" aria-label="bramble — back to top">bramble</button>
+      <button type="button" class="order-btn" id="order-open-btn" aria-haspopup="dialog">
+        <span>Order</span>
+        <span class="order-count" id="order-count" hidden>(0)</span>
+      </button>
+    </header>
+
+    <main class="stage">
+      <div class="frame">
+        <!-- SCENE 1 & 2: Berry branch -> bare branch + 6 berries dropping one by one -->
+        <img
+          class="layer branch-layer"
+          src="layers/1-branch-berries.webp"
+          alt="Wild blueberry branch with berries"
+          data-mouse="0.5"
+          data-k='[[0,{"o":1,"s":1,"x":0,"y":0}],[0.085,{"o":1,"s":1.04}],[0.0855,{"o":0}]]'
+        />
+        <img
+          class="layer branch-layer"
+          src="layers/1-branch.webp"
+          alt="Wild blueberry branch after berries drop"
+          data-mouse="0.5"
+          data-k='[[0,{"o":0,"s":1.04,"x":0,"y":0}],[0.085,{"o":0}],[0.0855,{"o":1,"s":1.04,"x":0,"y":0}],[0.145,{"x":0,"y":0,"o":1}],[0.24,{"x":16,"y":-72,"o":1}],[0.25,{"o":0}]]'
+        />
+
+        <!-- 6 blueberries detaching from the exact branch berry positions one by one -->
+        <div
+          class="layer branch-layer"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":5,"y":12,"r":0,"s":1}],[0.085,{"o":0}],[0.0855,{"o":1,"x":5,"y":12,"r":0}],[0.09,{"x":5,"y":12,"r":0}],[0.175,{"x":4,"y":76,"r":-120,"o":1}],[0.18,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:7.6%;left:46.2%;top:43.2%" />
+        </div>
+
+        <div
+          class="layer branch-layer"
+          data-mouse="0.75"
+          data-k='[[0,{"o":0,"x":23.5,"y":16,"r":0,"s":1}],[0.085,{"o":0}],[0.0855,{"o":1,"x":23.5,"y":16,"r":0}],[0.104,{"x":23.5,"y":16,"r":0}],[0.19,{"x":22,"y":78,"r":145,"o":1}],[0.195,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-8.webp" alt="" style="width:7.4%;left:46.3%;top:43.4%" />
+        </div>
+
+        <div
+          class="layer branch-layer"
+          data-mouse="0.8"
+          data-k='[[0,{"o":0,"x":11.5,"y":20,"r":0,"s":1}],[0.085,{"o":0}],[0.0855,{"o":1,"x":11.5,"y":20,"r":0}],[0.118,{"x":11.5,"y":20,"r":0}],[0.205,{"x":10,"y":78,"r":-165,"o":1}],[0.21,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:7.8%;left:46.1%;top:43.1%" />
+        </div>
+
+        <div
+          class="layer branch-layer"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":30,"y":7.5,"r":0,"s":1}],[0.085,{"o":0}],[0.0855,{"o":1,"x":30,"y":7.5,"r":0}],[0.132,{"x":30,"y":7.5,"r":0}],[0.22,{"x":28,"y":78,"r":180,"o":1}],[0.225,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-8.webp" alt="" style="width:7.2%;left:46.4%;top:43.6%" />
+        </div>
+
+        <div
+          class="layer branch-layer"
+          data-mouse="0.75"
+          data-k='[[0,{"o":0,"x":17,"y":10.5,"r":0,"s":1}],[0.085,{"o":0}],[0.0855,{"o":1,"x":17,"y":10.5,"r":0}],[0.146,{"x":17,"y":10.5,"r":0}],[0.235,{"x":16,"y":78,"r":-210,"o":1}],[0.24,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:7.6%;left:46.2%;top:43.2%" />
+        </div>
+
+        <div
+          class="layer branch-layer"
+          data-mouse="0.8"
+          data-k='[[0,{"o":0,"x":37.5,"y":2.5,"r":0,"s":1}],[0.085,{"o":0}],[0.0855,{"o":1,"x":37.5,"y":2.5,"r":0}],[0.16,{"x":37.5,"y":2.5,"r":0}],[0.248,{"x":35,"y":78,"r":160,"o":1}],[0.252,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-8.webp" alt="" style="width:7.4%;left:46.3%;top:43.4%" />
+        </div>
+
+        <!-- SCENE 2: Cascade of fruit-1 to fruit-8 at varied sizes, speeds & rotations -->
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"x":-28,"y":-70,"r":-20,"s":1}],[0.11,{"o":0}],[0.115,{"o":1}],[0.25,{"x":-24,"y":76,"r":220,"o":1}],[0.255,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-2.webp" alt="" style="width:9.5%;left:45.25%;top:41.5%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.9"
+          data-k='[[0,{"o":0,"x":-8,"y":-72,"r":35,"s":1}],[0.125,{"o":0}],[0.13,{"o":1}],[0.235,{"x":-11,"y":76,"r":-190,"o":1}],[0.24,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-1.webp" alt="" style="width:12.5%;left:43.75%;top:38.9%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.5"
+          data-k='[[0,{"o":0,"x":14,"y":-70,"r":-40,"s":1}],[0.135,{"o":0}],[0.14,{"o":1}],[0.275,{"x":10,"y":74,"r":260,"o":1}],[0.28,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-5.webp" alt="" style="width:8.5%;left:45.75%;top:42.4%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="1.1"
+          data-k='[[0,{"o":0,"x":-34,"y":-74,"r":15,"s":1}],[0.15,{"o":0}],[0.155,{"o":1}],[0.265,{"x":-30,"y":78,"r":-240,"o":1}],[0.27,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-6.webp" alt="" style="width:13.5%;left:43.25%;top:38%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":32,"y":-70,"r":60,"s":1}],[0.155,{"o":0}],[0.16,{"o":1}],[0.285,{"x":28,"y":76,"r":310,"o":1}],[0.29,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-4.webp" alt="" style="width:10.5%;left:44.75%;top:40.7%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.85"
+          data-k='[[0,{"o":0,"x":2,"y":-70,"r":-15,"s":1}],[0.175,{"o":0}],[0.18,{"o":1}],[0.295,{"x":5,"y":76,"r":210,"o":1}],[0.30,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-7.webp" alt="" style="width:11%;left:44.5%;top:40.2%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.55"
+          data-k='[[0,{"o":0,"x":-16,"y":-68,"r":20,"s":1}],[0.19,{"o":0}],[0.195,{"o":1}],[0.305,{"x":-14,"y":74,"r":-260,"o":1}],[0.31,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:6.8%;left:46.6%;top:43.9%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":20,"y":-68,"r":-50,"s":1}],[0.20,{"o":0}],[0.205,{"o":1}],[0.31,{"x":18,"y":74,"r":195,"o":1}],[0.315,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-8.webp" alt="" style="width:7.2%;left:46.4%;top:43.6%" />
+        </div>
+
+        <!-- Two foreground pieces passing very close to the camera: big & blurred -->
+        <div
+          class="layer fall-fruit"
+          data-mouse="2.4"
+          data-k='[[0,{"o":0,"x":-22,"y":-88,"r":-30,"s":1,"b":9}],[0.155,{"o":0}],[0.16,{"o":1}],[0.25,{"x":-18,"y":90,"r":75,"o":1,"b":9}],[0.255,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-4.webp" alt="" style="width:28%;left:36%;top:25.1%" />
+        </div>
+
+        <div
+          class="layer fall-fruit"
+          data-mouse="2.8"
+          data-k='[[0,{"o":0,"x":24,"y":-92,"r":45,"s":1,"b":13}],[0.205,{"o":0}],[0.21,{"o":1}],[0.295,{"x":27,"y":92,"r":-65,"o":1,"b":13}],[0.30,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-5.webp" alt="" style="width:34%;left:33%;top:19.8%" />
+        </div>
+
+        <!-- SCENE 3: Smoothie splash back wall -->
+        <img
+          class="layer splash-layer"
+          src="layers/3-splash.webp"
+          alt="Pink berry smoothie splash"
+          style="transform-origin:50% 88%"
+          data-mouse="0.5"
+          data-k='[[0,{"o":0,"y":65,"s":1}],[0.27,{"o":0,"y":65,"s":1}],[0.275,{"o":1,"y":62,"s":1}],[0.33,{"y":0,"s":1}],[0.42,{"y":0,"s":1}],[0.485,{"y":0,"s":12,"o":1}],[0.49,{"o":0}]]'
+        />
+
+        <!-- 7 fruits falling into the middle of the splash behind its front edge -->
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":-5,"y":-66,"r":-15,"s":1}],[0.295,{"o":0}],[0.30,{"o":1}],[0.365,{"x":-4,"y":20,"r":140,"s":0.74,"o":1}],[0.372,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-1.webp" alt="" style="width:9%;left:45.5%;top:42%" />
+        </div>
+
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"x":4,"y":-66,"r":25,"s":1}],[0.31,{"o":0}],[0.315,{"o":1}],[0.378,{"x":3,"y":21,"r":-130,"s":0.72,"o":1}],[0.385,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-2.webp" alt="" style="width:8.2%;left:45.9%;top:42.7%" />
+        </div>
+
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.75"
+          data-k='[[0,{"o":0,"x":-1,"y":-66,"r":-30,"s":1}],[0.322,{"o":0}],[0.327,{"o":1}],[0.39,{"x":0,"y":22,"r":165,"s":0.7,"o":1}],[0.397,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-5.webp" alt="" style="width:8.6%;left:45.7%;top:42.3%" />
+        </div>
+
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.65"
+          data-k='[[0,{"o":0,"x":6,"y":-66,"r":10,"s":1}],[0.335,{"o":0}],[0.34,{"o":1}],[0.402,{"x":4,"y":20,"r":-150,"s":0.72,"o":1}],[0.409,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:7.2%;left:46.4%;top:43.6%" />
+        </div>
+
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":-6,"y":-66,"r":40,"s":1}],[0.345,{"o":0}],[0.35,{"o":1}],[0.412,{"x":-4,"y":21,"r":190,"s":0.74,"o":1}],[0.418,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-4.webp" alt="" style="width:9.2%;left:45.4%;top:41.8%" />
+        </div>
+
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"x":2,"y":-66,"r":-45,"s":1}],[0.356,{"o":0}],[0.361,{"o":1}],[0.422,{"x":1,"y":22,"r":120,"s":0.72,"o":1}],[0.428,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-6.webp" alt="" style="width:8.8%;left:45.6%;top:42.2%" />
+        </div>
+
+        <div
+          class="layer splash-fruit"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"x":-2,"y":-66,"r":20,"s":1}],[0.366,{"o":0}],[0.371,{"o":1}],[0.43,{"x":-1,"y":21,"r":-140,"s":0.72,"o":1}],[0.436,{"o":0}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-7.webp" alt="" style="width:8.2%;left:45.9%;top:42.7%" />
+        </div>
+
+        <!-- Smoothie splash front rim (identical motion, clipped to front edge so fruits vanish behind it) -->
+        <div
+          class="layer splash-layer"
+          style="transform-origin:50% 88%"
+          data-mouse="0.5"
+          data-k='[[0,{"o":0,"y":65,"s":1}],[0.27,{"o":0,"y":65,"s":1}],[0.275,{"o":1,"y":62,"s":1}],[0.33,{"y":0,"s":1}],[0.42,{"y":0,"s":1}],[0.485,{"y":0,"s":12,"o":1}],[0.49,{"o":0}]]'
+        >
+          <img class="splash-front-img" src="layers/3-splash.webp" alt="" />
+        </div>
+
+        <!-- SCENE 4: Top-down whirlpool turning clockwise, pulling back to edge then diving into smoothie -->
+        <img
+          class="layer whirlpool-layer"
+          src="layers/4-whirlpool.webp"
+          alt="Pink berry smoothie whirlpool seen from above"
+          style="transform-origin:50% 50%"
+          data-mouse="0.4"
+          data-k='[[0,{"o":0,"s":11,"x":0,"y":-185,"r":0}],[0.48,{"o":0,"s":11,"x":0,"y":-185,"r":0}],[0.481,{"o":1,"s":11,"x":0,"y":-185,"r":0}],[0.54,{"s":2.1,"y":0,"r":65}],[0.66,{"s":0.88,"y":0,"r":265}],[0.73,{"s":12,"y":-195,"r":385,"o":1}],[0.732,{"o":0}]]'
+        />
+
+        <!-- Fruit circling clockwise on the whirlpool, shrinking and getting pulled into the middle -->
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.15,"r":0}],[0.515,{"o":0,"s":1.15,"r":0}],[0.535,{"o":1,"s":1.05,"r":35}],[0.655,{"o":1,"s":0.16,"r":285}],[0.665,{"o":0,"s":0.1,"r":305}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-1.webp" alt="" style="width:9.5%;left:65%;top:42%;transform:rotate(20deg)" />
+        </div>
+
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.1,"r":50}],[0.52,{"o":0,"s":1.1,"r":50}],[0.54,{"o":1,"s":1.0,"r":85}],[0.66,{"o":1,"s":0.15,"r":335}],[0.67,{"o":0,"s":0.1,"r":355}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-2.webp" alt="" style="width:8.5%;left:63%;top:44%;transform:rotate(-25deg)" />
+        </div>
+
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.15,"r":105}],[0.525,{"o":0,"s":1.15,"r":105}],[0.545,{"o":1,"s":1.04,"r":140}],[0.662,{"o":1,"s":0.15,"r":390}],[0.672,{"o":0,"s":0.1,"r":410}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:7.5%;left:66%;top:46%;transform:rotate(40deg)" />
+        </div>
+
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.1,"r":155}],[0.52,{"o":0,"s":1.1,"r":155}],[0.54,{"o":1,"s":1.02,"r":190}],[0.658,{"o":1,"s":0.15,"r":440}],[0.668,{"o":0,"s":0.1,"r":460}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-4.webp" alt="" style="width:9.5%;left:64%;top:43%;transform:rotate(-15deg)" />
+        </div>
+
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.15,"r":210}],[0.525,{"o":0,"s":1.15,"r":210}],[0.545,{"o":1,"s":1.05,"r":245}],[0.665,{"o":1,"s":0.15,"r":495}],[0.675,{"o":0,"s":0.1,"r":515}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-5.webp" alt="" style="width:8.5%;left:65%;top:44%;transform:rotate(15deg)" />
+        </div>
+
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.1,"r":265}],[0.518,{"o":0,"s":1.1,"r":265}],[0.538,{"o":1,"s":1.02,"r":300}],[0.658,{"o":1,"s":0.15,"r":550}],[0.668,{"o":0,"s":0.1,"r":570}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-6.webp" alt="" style="width:9%;left:64%;top:43%;transform:rotate(55deg)" />
+        </div>
+
+        <div
+          class="layer whirlpool-layer"
+          data-mouse="0.6"
+          data-k='[[0,{"o":0,"s":1.15,"r":315}],[0.528,{"o":0,"s":1.15,"r":315}],[0.548,{"o":1,"s":1.04,"r":350}],[0.664,{"o":1,"s":0.15,"r":600}],[0.674,{"o":0,"s":0.1,"r":620}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-7.webp" alt="" style="width:8.5%;left:66%;top:45%;transform:rotate(-35deg)" />
+        </div>
+
+        <!-- SCENE 6: Wide ring of fruit emerging from BEHIND the cup (placed before cup in DOM!) -->
+        <!-- 1: Top-right -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.15"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":-25}],[0.848,{"o":0,"x":11,"y":0,"s":0.35,"r":-25}],[0.855,{"o":1}],[0.95,{"o":1,"x":26,"y":-31,"s":1,"r":12}],[1,{"o":1,"x":26,"y":-31,"s":1,"r":14}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-2.webp" alt="" style="width:7.6%;left:46.2%;top:43.2%" />
+        </div>
+
+        <!-- 2: Upper-right -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.25"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":20}],[0.852,{"o":0,"x":11,"y":0,"s":0.35,"r":20}],[0.86,{"o":1}],[0.955,{"o":1,"x":33,"y":-12,"s":1,"r":-14}],[1,{"o":1,"x":33,"y":-12,"s":1,"r":-16}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-1.webp" alt="" style="width:8.6%;left:45.7%;top:42.3%" />
+        </div>
+
+        <!-- 3: Lower-right -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.1"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":-15}],[0.855,{"o":0,"x":11,"y":0,"s":0.35,"r":-15}],[0.862,{"o":1}],[0.958,{"o":1,"x":32,"y":13,"s":1,"r":22}],[1,{"o":1,"x":32,"y":13,"s":1,"r":24}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-5.webp" alt="" style="width:7.8%;left:46.1%;top:43.1%" />
+        </div>
+
+        <!-- 4: Bottom-right -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.2"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":30}],[0.858,{"o":0,"x":11,"y":0,"s":0.35,"r":30}],[0.865,{"o":1}],[0.962,{"o":1,"x":25,"y":32,"s":1,"r":-10}],[1,{"o":1,"x":25,"y":32,"s":1,"r":-12}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-3.webp" alt="" style="width:6.8%;left:46.6%;top:43.9%" />
+        </div>
+
+        <!-- 5: Bottom-left -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.25"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":-30}],[0.86,{"o":0,"x":11,"y":0,"s":0.35,"r":-30}],[0.868,{"o":1}],[0.964,{"o":1,"x":-3,"y":32,"s":1,"r":16}],[1,{"o":1,"x":-3,"y":32,"s":1,"r":18}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-4.webp" alt="" style="width:8.4%;left:45.8%;top:42.5%" />
+        </div>
+
+        <!-- 6: Lower-left -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.15"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":24}],[0.862,{"o":0,"x":11,"y":0,"s":0.35,"r":24}],[0.87,{"o":1}],[0.966,{"o":1,"x":-8,"y":12,"s":1,"r":-18}],[1,{"o":1,"x":-8,"y":12,"s":1,"r":-20}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-6.webp" alt="" style="width:8.4%;left:45.8%;top:42.5%" />
+        </div>
+
+        <!-- 7: Upper-left -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.2"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":-22}],[0.864,{"o":0,"x":11,"y":0,"s":0.35,"r":-22}],[0.872,{"o":1}],[0.968,{"o":1,"x":-8,"y":-13,"s":1,"r":15}],[1,{"o":1,"x":-8,"y":-13,"s":1,"r":17}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-7.webp" alt="" style="width:7.6%;left:46.2%;top:43.2%" />
+        </div>
+
+        <!-- 8: Top-left -->
+        <div
+          class="layer ring-fruit"
+          data-mouse="1.1"
+          data-k='[[0,{"o":0,"x":11,"y":0,"s":0.35,"r":18}],[0.866,{"o":0,"x":11,"y":0,"s":0.35,"r":18}],[0.874,{"o":1}],[0.97,{"o":1,"x":-3,"y":-31,"s":1,"r":-22}],[1,{"o":1,"x":-3,"y":-31,"s":1,"r":-24}]]'
+        >
+          <img class="fruit-img" src="layers/fruit-8.webp" alt="" style="width:6.8%;left:46.6%;top:43.9%" />
+        </div>
+
+        <!-- SCENE 5 & 6: Cup pulling back out of the smoothie until whole cup & straw are visible -->
+        <img
+          class="layer cup-layer"
+          src="layers/5-cup-berry.webp"
+          alt="Bramble wild berry smoothie cup with lime green sleeve and straw"
+          style="transform-origin:50% 50%"
+          data-mouse="0.7"
+          data-k='[[0,{"o":0,"s":12,"x":0,"y":60,"r":-12}],[0.73,{"o":0,"s":12,"x":0,"y":60,"r":-12}],[0.731,{"o":1,"s":12,"x":0,"y":60,"r":-12}],[0.84,{"s":1,"x":0,"y":0,"r":0}],[0.89,{"s":0.9,"x":11,"y":0,"r":0}],[1,{"s":0.9,"x":11,"y":0,"r":0}]]'
+        />
+      </div>
+
+      <!-- Quiet scroll hint at opening -->
+      <p class="scroll-cue copy" data-k='[[0,{"o":1,"y":0}],[0.035,{"o":0,"y":-12}]]'>Scroll</p>
+
+      <!-- Scene 1 copy: left, big -->
+      <section class="copy copy-branch" data-k='[[0,{"o":1,"y":0}],[0.07,{"o":1,"y":0}],[0.125,{"o":0,"y":-8}]]'>
+        <div class="copy-inner">
+          <h2>Good things grow wild.</h2>
+        </div>
+      </section>
+
+      <!-- Scene 4 copy: top, cream with soft dark berry shade behind -->
+      <section class="copy copy-whirlpool" data-k='[[0,{"o":0,"y":6}],[0.54,{"o":0,"y":6}],[0.57,{"o":1,"y":0}],[0.645,{"o":1,"y":0}],[0.675,{"o":0,"y":-6}]]'>
+        <div class="copy-inner">
+          <h2>Blended to order.</h2>
+        </div>
+      </section>
+
+      <!-- Scene 6 copy: left, clear of the fruit ring -->
+      <section class="copy copy-final" data-k='[[0,{"o":0,"y":6}],[0.885,{"o":0,"y":6}],[0.925,{"o":1,"y":0}],[1,{"o":1,"y":0}]]'>
+        <div class="copy-inner">
+          <h2>Whole fruit. Nothing else.</h2>
+          <button type="button" class="story-cta" id="story-cups-btn">Pick your cup</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="track" aria-hidden="true"></div>
+
+    <div class="page">
+      <section class="cups-section" id="cups" data-drink="berry" aria-labelledby="cups-heading">
+        <div class="wrap cups-grid">
+          <div class="cup-stage" aria-live="polite">
+            <img class="cup-shot is-active" data-cup="berry" src="layers/5-cup-berry.webp" alt="Bramble Wild Berry smoothie cup" />
+            <img class="cup-shot" data-cup="mango" src="layers/5-cup-mango.webp" alt="Bramble Sun Chaser mango and orange smoothie cup" />
+            <img class="cup-shot" data-cup="green" src="layers/5-cup-green.webp" alt="Bramble Green Day apple, cucumber, and spinach smoothie cup" />
+          </div>
+
+          <div class="cup-controls">
+            <h2 class="section-heading" id="cups-heading">Pick your cup</h2>
+
+            <div class="drink-tabs" role="group" aria-label="Smoothie flavours">
+              <button type="button" class="drink-tab" data-select-drink="berry" aria-pressed="true">Wild Berry</button>
+              <button type="button" class="drink-tab" data-select-drink="mango" aria-pressed="false">Sun Chaser</button>
+              <button type="button" class="drink-tab" data-select-drink="green" aria-pressed="false">Green Day</button>
+            </div>
+
+            <p class="drink-summary" id="drink-summary">Blackberries, strawberries, raspberries, and blueberries blended cold until thick.</p>
+            <p class="drink-ingredients" id="drink-ingredients">Blackberry · Strawberry · Raspberry · Blueberry · Pressed apple</p>
+
+            <div class="size-row" role="group" aria-label="Cup sizes">
+              <button type="button" class="size-btn" data-select-size="regular" aria-pressed="true">
+                <span>
+                  <span class="size-name">Regular</span>
+                  <span class="size-vol">350 ml</span>
+                </span>
+                <span class="size-price">$7.50</span>
+              </button>
+              <button type="button" class="size-btn" data-select-size="large" aria-pressed="false">
+                <span>
+                  <span class="size-name">Large</span>
+                  <span class="size-vol">500 ml</span>
+                </span>
+                <span class="size-price">$9.50</span>
+              </button>
+            </div>
+
+            <div class="add-row">
+              <button type="button" class="add-btn" id="add-order-btn">Add to order — $7.50</button>
+              <span class="add-feedback" id="add-feedback" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fruit-section" id="fruit" aria-labelledby="fruit-heading">
+        <div class="wrap">
+          <div class="fruit-header">
+            <h2 class="section-heading" id="fruit-heading">Whole fruit, cold-blended.</h2>
+            <p class="fruit-copy">Every cup starts with whole berries, ripe mango and orange, or crisp apple, cucumber, and spinach—chilled right before they hit the blade. No syrups, no concentrates, and no ice.</p>
+          </div>
+
+          <img
+            class="fruit-wide-img"
+            src="layers/6-fruit-wide.webp"
+            alt="Whole blackberries, raspberries, blueberries, strawberries, halved mango, sliced orange, green apple, cucumber slices, and baby spinach on dark slate"
+          />
+        </div>
+      </section>
+
+      <section class="faq-section" id="questions" aria-labelledby="faq-heading">
+        <div class="wrap faq-grid">
+          <div>
+            <h2 class="section-heading" id="faq-heading">Questions</h2>
+            <p class="faq-intro">Short answers about what goes into each cup and how we blend it.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What goes into each smoothie?</summary>
+              <p class="faq-answer">Only whole fruit, leafy greens, and pressed juice. There are no concentrates, frozen purees, or added sugars.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are they blended fresh when I order?</summary>
+              <p class="faq-answer">Yes. Every cup is blended to order rather than poured from a batch jug, keeping the texture cold and thick.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are all three smoothies dairy-free and nut-free?</summary>
+              <p class="faq-answer">Yes. Wild Berry, Sun Chaser, and Green Day are all made without milk, yogurt, or nuts.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I leave something out?</summary>
+              <p class="faq-answer">Our three recipes are kept simple so you taste each ingredient clearly, and you can skip any single garnish or note at the counter.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="site-footer-wrap">
+        <footer class="site-footer">
+          <div>
+            <p class="footer-brand">bramble</p>
+            <p class="footer-tagline">Whole fruit smoothies, cold-blended to order.</p>
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <a href="#cups">Pick your cup</a>
+              <a href="#fruit">The fruit</a>
+              <a href="#questions">Questions</a>
+            </nav>
+          </div>
+          <div class="footer-meta">
+            <button type="button" class="footer-top" data-go="0">Back to top</button>
+            <p class="footer-note">Bramble is a made-up demo brand.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h2 class="dialog-title" id="order-dialog-title">Your order</h2>
+          <button type="button" class="dialog-close" id="order-close-btn">Close</button>
+        </div>
+
+        <div class="order-items" id="order-items"></div>
+
+        <div class="order-foot">
+          <div class="order-total-row">
+            <span>Total</span>
+            <span class="order-total-val" id="order-total">$0.00</span>
+          </div>
+          <button type="button" class="place-btn" id="place-order-btn" disabled>Place demo order</button>
+          <p class="order-status" id="order-status" hidden></p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="scroll-layers.js" defer></script>
+    <script>
+      (() => {
+        const DRINKS = {
+          berry: {
+            name: 'Wild Berry',
+            summary: 'Blackberries, strawberries, raspberries, and blueberries blended cold until thick.',
+            ingredients: 'Blackberry · Strawberry · Raspberry · Blueberry · Pressed apple'
+          },
+          mango: {
+            name: 'Sun Chaser',
+            summary: 'Ripe golden mango and freshly pressed orange, bright and smooth from start to finish.',
+            ingredients: 'Mango · Orange'
+          },
+          green: {
+            name: 'Green Day',
+            summary: 'Crisp green apple, cool cucumber, and baby spinach blended fine.',
+            ingredients: 'Apple · Cucumber · Spinach'
+          }
+        };
+
+        const SIZES = {
+          regular: { label: 'Regular (350 ml)', price: 7.5 },
+          large: { label: 'Large (500 ml)', price: 9.5 }
+        };
+
+        let selectedDrink = 'berry';
+        let selectedSize = 'regular';
+        const cart = [];
+
+        const cupsSection = document.getElementById('cups');
+        const cupShots = [...document.querySelectorAll('.cup-shot')];
+        const drinkTabs = [...document.querySelectorAll('[data-select-drink]')];
+        const sizeBtns = [...document.querySelectorAll('[data-select-size]')];
+        const summaryEl = document.getElementById('drink-summary');
+        const ingredientsEl = document.getElementById('drink-ingredients');
+        const addBtn = document.getElementById('add-order-btn');
+        const feedbackEl = document.getElementById('add-feedback');
+
+        const orderOpenBtn = document.getElementById('order-open-btn');
+        const orderCountEl = document.getElementById('order-count');
+        const orderDialog = document.getElementById('order-dialog');
+        const orderCloseBtn = document.getElementById('order-close-btn');
+        const orderItemsEl = document.getElementById('order-items');
+        const orderTotalEl = document.getElementById('order-total');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+        const orderStatusEl = document.getElementById('order-status');
+        const storyCupsBtn = document.getElementById('story-cups-btn');
+
+        const money = n => '$' + n.toFixed(2);
+        const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const syncControls = () => {
+          const drink = DRINKS[selectedDrink];
+          const size = SIZES[selectedSize];
+
+          cupsSection.dataset.drink = selectedDrink;
+          cupShots.forEach(img => img.classList.toggle('is-active', img.dataset.cup === selectedDrink));
+          drinkTabs.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.selectDrink === selectedDrink)));
+          sizeBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.selectSize === selectedSize)));
+
+          summaryEl.textContent = drink.summary;
+          ingredientsEl.textContent = drink.ingredients;
+          addBtn.textContent = 'Add to order — ' + money(size.price);
+        };
+
+        const renderOrder = () => {
+          const count = cart.reduce((sum, item) => sum + item.qty, 0);
+          const total = cart.reduce((sum, item) => sum + item.qty * SIZES[item.size].price, 0);
+
+          orderCountEl.textContent = '(' + count + ')';
+          orderCountEl.hidden = count === 0;
+          orderOpenBtn.classList.toggle('has-items', count > 0);
+          orderTotalEl.textContent = money(total);
+          placeOrderBtn.disabled = count === 0;
+
+          if (cart.length === 0) {
+            orderItemsEl.innerHTML = '<p class="order-empty">Your order is empty. Pick a cup to add one.</p>';
+            return;
+          }
+
+          orderItemsEl.innerHTML = cart.map((item, idx) => {
+            const drink = DRINKS[item.drink];
+            const size = SIZES[item.size];
+            return `
+              <div class="order-line">
+                <div>
+                  <div class="order-line-name">${drink.name}</div>
+                  <div class="order-line-sub">${size.label}</div>
+                </div>
+                <div class="order-line-ctrl">
+                  <button type="button" class="qty-btn" data-qty="-1" data-idx="${idx}" aria-label="Decrease ${drink.name}">−</button>
+                  <span class="qty-num">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-qty="1" data-idx="${idx}" aria-label="Increase ${drink.name}">+</button>
+                  <span class="order-line-total">${money(item.qty * size.price)}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        };
+
+        drinkTabs.forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedDrink = btn.dataset.selectDrink;
+            feedbackEl.textContent = '';
+            syncControls();
+          });
+        });
+
+        sizeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedSize = btn.dataset.selectSize;
+            feedbackEl.textContent = '';
+            syncControls();
+          });
+        });
+
+        addBtn.addEventListener('click', () => {
+          const existing = cart.find(i => i.drink === selectedDrink && i.size === selectedSize);
+          if (existing) existing.qty += 1;
+          else cart.push({ drink: selectedDrink, size: selectedSize, qty: 1 });
+
+          orderStatusEl.hidden = true;
+          feedbackEl.textContent = DRINKS[selectedDrink].name + ' added.';
+          renderOrder();
+          if (!orderDialog.open) orderDialog.showModal();
+        });
+
+        orderOpenBtn.addEventListener('click', () => {
+          renderOrder();
+          orderDialog.showModal();
+        });
+
+        orderCloseBtn.addEventListener('click', () => orderDialog.close());
+
+        orderDialog.addEventListener('click', e => {
+          if (e.target === orderDialog) orderDialog.close();
+        });
+
+        orderItemsEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-qty]');
+          if (!btn) return;
+          const idx = +btn.dataset.idx;
+          const delta = +btn.dataset.qty;
+          cart[idx].qty += delta;
+          if (cart[idx].qty <= 0) cart.splice(idx, 1);
+          renderOrder();
+        });
+
+        placeOrderBtn.addEventListener('click', () => {
+          cart.length = 0;
+          renderOrder();
+          orderStatusEl.textContent = 'Demo order placed. No payment or kitchen ticket was sent.';
+          orderStatusEl.hidden = false;
+        });
+
+        storyCupsBtn.addEventListener('click', () => {
+          cupsSection.scrollIntoView({ behavior: calmMotion ? 'auto' : 'smooth' });
+        });
+
+        document.querySelectorAll('.footer-nav a').forEach(link => {
+          link.addEventListener('click', e => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: calmMotion ? 'auto' : 'smooth' });
+          });
+        });
+
+        syncControls();
+        renderOrder();
+      })();
+    </script>
+  </body>
+</html>

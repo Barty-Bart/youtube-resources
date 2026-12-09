@@ -7,4 +7,5 @@ Everything behind my videos on my main YouTube channel: the prompts and files I 
 
 Found a mistake? Open an issue.
 
-No public reuse licence has been selected yet.
+
+MIT licence: use, change and share anything here, including in paid work.

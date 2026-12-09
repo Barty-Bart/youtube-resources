@@ -12,6 +12,8 @@
 
 👉 **[Every prompt from the video](files/prompts/)**: the pictures I asked Gemini for, and the four prompts I sent to AI Studio, in order.
 
+👉 **[The finished Bramble site](finished-site/)**: the site from the video. Download the folder and open `index.html` in your browser, then scroll.
+
 👉 **[Read the transcript](transcript.txt)**: everything I say in the video
 
 ## The steps
